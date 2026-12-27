@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CinemaBook — À l'affiche{% endblock %}
+
+{% block body %}
+
+<section class="hero p-4 p-md-5 mb-5">
+    <span class="eyebrow">LE GRAND ÉCRAN, À PORTÉE DE CLIC</span>
+
+    <h1 class="display-4 fw-bold mt-2">
+        Trouvez votre<br>
+        <span>prochain coup de cœur.</span>
+    </h1>
+
+    <p class="lead col-md-7">
+        Explorez les films, choisissez votre séance et réservez vos places en quelques instants.
+    </p>
+
+    <a href="#films" class="btn btn-gold btn-lg mt-2">
+        Découvrir les films
+    </a>
+</section>
+
+<div class="d-flex justify-content-between align-items-end mb-3" id="films">
+    <div>
+        <span class="eyebrow">SÉLECTION CINEMABOOK</span>
+        <h2 class="section-title">À l'affiche</h2>
+    </div>
+
+    <span class="text-muted">{{ movies|length }} film(s)</span>
+</div>
+
+<div class="row g-4">
+
+    {% for movie in movies %}
+
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <article class="movie-card h-100">
+
+                {% if movie.poster %}
+                    <img
+                        src="{{ asset('uploads/movies/' ~ movie.poster) }}"
+                        alt="Affiche de {{ movie.title }}"
+                        class="poster"
+                    >
+                {% else %}
+                    <div class="poster poster-placeholder">🎞️</div>
+                {% endif %}
+
+                <div class="p-3">
+
+                    <div class="small text-gold fw-semibold">
+                        {{ movie.genre }} · {{ movie.duration }} min
+                    </div>
+
+                    <h5 class="mt-2">{{ movie.title }}</h5>
+
+                    <p class="text-muted small">
+                        {{ movie.description|slice(0, 100) }}
+                        {% if movie.description|length > 100 %}
+                            …
+                        {% endif %}
+                    </p>
+
+                    <a
+                        class="btn btn-dark w-100"
+                        href="{{ path('client_movie_screenings', {id: movie.id}) }}"
+                    >
+                        Voir les séances
+                    </a>
+
+                    {% if app.user %}
+                        <a
+                            class="btn btn-link text-decoration-none w-100 mt-1"
+                            href="{{ path('client_review_new', {id: movie.id}) }}"
+                        >
+                            Donner un avis
+                        </a>
+                    {% endif %}
+
+                </div>
+            </article>
+        </div>
+
+    {% else %}
+
+        <div class="col-12">
+            <div class="empty-state">
+                Aucun film pour le moment. Revenez bientôt !
+            </div>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription — CinemaBook{% endblock %}
+
+{% block body %}
+
+<div class="auth-card mx-auto">
+
+    <h1 class="section-title">Créer un compte 🎬</h1>
+
+    <p class="text-muted">
+        Rejoignez CinemaBook et réservez vos séances préférées.
+    </p>
+
+    {% for error in errors %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <form method="post">
+
+        <input type="hidden" name="_token"
+               value="{{ csrf_token('register') }}">
+
+        <label class="form-label">Prénom</label>
+        <input type="text"
+               name="firstName"
+               class="form-control mb-3"
+               required>
+
+        <label class="form-label">Nom</label>
+        <input type="text"
+               name="lastName"
+               class="form-control mb-3"
+               required>
+
+        <label class="form-label">Adresse e-mail</label>
+        <input type="email"
+               name="email"
+               class="form-control mb-3"
+               required>
+
+        <label class="form-label">Mot de passe</label>
+        <input type="password"
+               name="password"
+               class="form-control mb-3"
+               minlength="8"
+               required>
+
+        <label class="form-label">Confirmer le mot de passe</label>
+        <input type="password"
+               name="confirmPassword"
+               class="form-control mb-3"
+               minlength="8"
+               required>
+
+        <button type="submit" class="btn btn-dark w-100">
+            Créer mon compte
+        </button>
+
+    </form>
+
+    <p class="mt-3 small">
+        Vous avez déjà un compte ?
+        <a href="{{ path('app_login') }}">Se connecter</a>
+    </p>
+
+</div>
+
+{% endblock %}

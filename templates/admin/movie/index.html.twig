@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}{% block title %}Films — Admin{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h1 class="section-title">Gestion des films</h1><a class="btn btn-gold" href="{{ path('admin_movie_new') }}">+ Ajouter un film</a></div>
+<div class="table-responsive panel"><table class="table align-middle mb-0"><thead><tr><th>Affiche</th><th>Titre</th><th>Genre</th><th>Durée</th><th>Actions</th></tr></thead><tbody>
+{% for movie in movies %}<tr><td>{% if movie.poster %}<img class="mini-poster" src="{{ asset('uploads/movies/' ~ movie.poster) }}">{% else %}—{% endif %}</td><td class="fw-semibold">{{ movie.title }}</td><td>{{ movie.genre }}</td><td>{{ movie.duration }} min</td><td class="d-flex gap-2"><a class="btn btn-sm btn-outline-dark" href="{{ path('admin_movie_edit',{id:movie.id}) }}">Modifier</a><form method="post" action="{{ path('admin_movie_delete',{id:movie.id}) }}" onsubmit="return confirm('Supprimer ce film ?')"><input type="hidden" name="_token" value="{{ csrf_token('delete_movie_' ~ movie.id) }}"><button class="btn btn-sm btn-outline-danger">Supprimer</button></form></td></tr>{% else %}<tr><td colspan="5" class="text-center py-4">Aucun film.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

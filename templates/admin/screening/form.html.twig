@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}{% block title %}Séance — Admin{% endblock %}
+{% block body %}
+<div class="form-card"><h1 class="section-title">{{ screening.id ? 'Modifier la séance' : 'Ajouter une séance' }}</h1><form method="post">
+<input type="hidden" name="_token" value="{{ csrf_token('screening_form') }}">
+<label class="form-label">Film</label><select class="form-select mb-3" name="movie" required>{% for movie in movies %}<option value="{{ movie.id }}" {% if screening.movie and screening.movie.id == movie.id %}selected{% endif %}>{{ movie.title }}</option>{% endfor %}</select>
+<label class="form-label">Date et heure</label><input class="form-control mb-3" type="datetime-local" name="startsAt" value="{{ screening.startsAt ? screening.startsAt|date('Y-m-d\\TH:i') : '' }}" required>
+<div class="row"><div class="col-md-4"><label class="form-label">Salle</label><input class="form-control mb-3" name="room" value="{{ screening.room }}" required></div><div class="col-md-4"><label class="form-label">Prix (DT)</label><input class="form-control mb-3" type="number" min="1" name="ticketPrice" value="{{ screening.ticketPrice }}" required></div><div class="col-md-4"><label class="form-label">Nombre de places</label><input class="form-control mb-3" type="number" min="1" name="totalSeats" value="{{ screening.totalSeats }}" required></div></div>
+<button class="btn btn-dark">Enregistrer</button> <a class="btn btn-light" href="{{ path('admin_screening_index') }}">Annuler</a>
+</form></div>
+{% endblock %}

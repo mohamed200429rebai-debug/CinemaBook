@@ -1,0 +1,5 @@
+{% extends 'base.html.twig' %}{% block title %}Séances — Admin{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4"><h1 class="section-title">Gestion des séances</h1><a class="btn btn-gold" href="{{ path('admin_screening_new') }}">+ Ajouter une séance</a></div>
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Film</th><th>Date</th><th>Salle</th><th>Prix</th><th>Places</th><th>Actions</th></tr></thead><tbody>{% for s in screenings %}<tr><td>{{ s.movie.title }}</td><td>{{ s.startsAt|date('d/m/Y H:i') }}</td><td>{{ s.room }}</td><td>{{ s.ticketPrice }} DT</td><td>{{ s.totalSeats }}</td><td class="d-flex gap-2"><a class="btn btn-sm btn-outline-dark" href="{{ path('admin_screening_edit',{id:s.id}) }}">Modifier</a><form method="post" action="{{ path('admin_screening_delete',{id:s.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('delete_screening_' ~ s.id) }}"><button class="btn btn-sm btn-outline-danger">Supprimer</button></form></td></tr>{% else %}<tr><td colspan="6" class="text-center py-4">Aucune séance.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

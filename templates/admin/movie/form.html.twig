@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}{% block title %}Film — Admin{% endblock %}
+{% block body %}
+<div class="form-card"><h1 class="section-title">{{ movie.id ? 'Modifier le film' : 'Ajouter un film' }}</h1>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="_token" value="{{ csrf_token('movie_form') }}">
+<label class="form-label">Titre</label><input class="form-control mb-3" name="title" value="{{ movie.title }}" required>
+<label class="form-label">Description</label><textarea class="form-control mb-3" name="description" rows="4" required>{{ movie.description }}</textarea>
+<div class="row"><div class="col-md-6"><label class="form-label">Genre</label><input class="form-control mb-3" name="genre" value="{{ movie.genre }}" required></div><div class="col-md-6"><label class="form-label">Durée (minutes)</label><input class="form-control mb-3" type="number" min="1" name="duration" value="{{ movie.duration }}" required></div></div>
+<label class="form-label">Date de sortie</label><input class="form-control mb-3" type="date" name="releaseDate" value="{{ movie.releaseDate ? movie.releaseDate|date('Y-m-d') : '' }}" required>
+<label class="form-label">Affiche (JPG, PNG, WEBP — 2 Mo max)</label><input class="form-control mb-3" type="file" name="poster" accept="image/jpeg,image/png,image/webp">
+<div class="form-check mb-4"><input class="form-check-input" type="checkbox" name="isActive" value="1" {% if movie.isActive %}checked{% endif %}><label class="form-check-label">Film visible sur le site</label></div>
+<button class="btn btn-dark">Enregistrer</button> <a class="btn btn-light" href="{{ path('admin_movie_index') }}">Annuler</a>
+</form></div>
+{% endblock %}

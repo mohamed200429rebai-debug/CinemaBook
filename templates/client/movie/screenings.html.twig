@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Séances - {{ movie.title }}{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <a href="{{ path('app_home') }}" class="btn btn-outline-secondary mb-4">
+        ← Retour aux films
+    </a>
+
+    <h1 class="mb-3">{{ movie.title }}</h1>
+
+    <p class="text-muted">
+        {{ movie.genre }} · {{ movie.duration }} minutes
+    </p>
+
+    <hr>
+
+    <h3 class="mb-4">Séances disponibles</h3>
+
+    <div class="row g-3">
+
+        {% for screening in screenings %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ screening.startsAt|date('d/m/Y à H:i') }}
+                        </h5>
+
+                        <p class="mb-2">
+                            <strong>Salle :</strong> {{ screening.room }}
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Prix :</strong>
+                            {{ screening.ticketPrice }} DT
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Capacité :</strong>
+                            {{ screening.totalSeats }} places
+                        </p>
+
+                        {% if app.user %}
+
+                            <a href="{{ path('client_reservation_new', {id: screening.id}) }}"
+                               class="btn btn-primary w-100">
+                                Réserver
+                            </a>
+
+                        {% else %}
+
+                            <a href="{{ path('app_login') }}"
+                               class="btn btn-primary w-100">
+                                Connectez-vous pour réserver
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="col-12">
+                <div class="alert alert-info">
+                    Aucune séance disponible pour ce film.
+                </div>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

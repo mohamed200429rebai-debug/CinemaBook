@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration — CinemaBook{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <span class="eyebrow">ESPACE ADMINISTRATEUR</span>
+        <h1 class="section-title">Tableau de bord</h1>
+    </div>
+    <span class="badge text-bg-dark">CinemaBook</span>
+</div>
+
+<div class="row g-3 mb-4">
+    {% for label, value in {
+        'Films': movieCount,
+        'Séances': screeningCount,
+        'Réservations': reservationCount,
+        'Utilisateurs': userCount
+    } %}
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="text-muted">{{ label }}</div>
+                <div class="stat-number">{{ value }}</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <a class="admin-link" href="{{ path('admin_movie_index') }}">
+            🎞️ Gérer les films <span>→</span>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a class="admin-link" href="{{ path('admin_screening_index') }}">
+            🕒 Gérer les séances <span>→</span>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a class="admin-link" href="{{ path('admin_reservation_index') }}">
+            🎟️ Réservations <span>→</span>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a class="admin-link" href="{{ path('admin_review_index') }}">
+            ⭐ Gestion des avis <span>→</span>
+        </a>
+    </div>
+</div>
+{% endblock %}

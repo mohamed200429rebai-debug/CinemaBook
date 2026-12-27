@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier ma réservation{% endblock %}
+{% block body %}
+<div class="form-card">
+<h1 class="section-title">Modifier ma réservation</h1>
+<p class="text-muted">{{ reservation.screening.movie.title }} · {{ reservation.screening.startsAt|date('d/m/Y H:i') }}</p>
+<form method="post">
+<input type="hidden" name="_token" value="{{ csrf_token('edit_reservation_' ~ reservation.id) }}">
+<label class="form-label">Nombre de billets (1 à 10)</label>
+<input class="form-control mb-3" type="number" min="1" max="10" name="numberOfTickets" value="{{ reservation.numberOfTickets }}" required>
+<button class="btn btn-dark">Enregistrer</button>
+<a class="btn btn-light" href="{{ path('client_reservation_index') }}">Retour</a>
+</form></div>
+{% endblock %}

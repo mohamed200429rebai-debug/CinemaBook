@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes avis{% endblock %}
+{% block body %}
+<h1 class="section-title mb-4">Mes avis</h1>
+<div class="row g-3">
+{% for review in reviews %}
+<div class="col-md-6"><div class="panel p-3">
+<div class="d-flex justify-content-between"><strong>{{ review.movie.title }}</strong><span class="text-gold">{{ review.rating }}/5 ★</span></div>
+<p class="mt-2 mb-0">{{ review.comment }}</p><small class="text-muted">{{ review.createdAt|date('d/m/Y') }}</small>
+<div class="d-flex gap-2 mt-3">
+<a class="btn btn-sm btn-outline-dark" href="{{ path('client_review_edit',{id:review.id}) }}">Modifier</a>
+<form method="post" action="{{ path('client_review_delete',{id:review.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('delete_review_' ~ review.id) }}"><button class="btn btn-sm btn-outline-danger">Supprimer</button></form>
+</div></div></div>
+{% else %}<div class="col-12"><div class="empty-state">Aucun avis publié.</div></div>{% endfor %}
+</div>
+{% endblock %}
